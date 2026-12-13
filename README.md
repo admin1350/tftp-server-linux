@@ -45,20 +45,15 @@ service tftp
 ```bash
 mkdir /tftp
 ```
-Настройка прав 
-для Debian/Ubuntu
+Создание файла для теста 
 ```bash
-chown tftp:tftp /tftp
-```
-Для red hat 
-```bash
-chown in.tftpd:in.tftpd /tftp
+echo "Server is worked" > /tftp/test.txt
 ```
 
 # 3. Запуск и проверка
 Запуск
 ```bash
-systemctl enable --now tftp
+systemctl enable --now xinetd
 ```
 
 проверка желательно провести на другом сервере
@@ -68,7 +63,6 @@ systemctl enable --now tftp
 dnf install tftp
 #Проверка
 
-tftp 10.5.10.10
-get test
+tftp 127.0.0.1 -c get test.txt
 
 ```
