@@ -6,33 +6,39 @@ How to create tftp server on linux
 #Обновление
 dnf update
 #Установка
-dnf install tftp-server
+dnf install https://yum.oracle.com/repo/OracleLinux/OL8/appstream/x86_64/getPackage/xinetd-2.3.15-25.el8.x86_64.rpm -y 
 ```
 
 # 2. Создание файла и директории,  где будут хранится конфинг
 ## Создание конфига
 ```bash
-cd /etc/default
-sudo nano tftpd-hpa
+nano /etc/xinetd.d/tftp
 ```
-Описание конфига 
-Конфигурационный файл tftpd-hpa содержит следующие дефолтные настройки:
 
-    TFTP_USERNAME – содержит имя пользователя, от которого производится запуск tftp-сервера – tftp;
-    TFTP_DIRECTORY – устанавливает имя директории, к которой будет производиться подключение через TFTP – /srv/tftp;
-    TFTP_ADDRESS – содержит номер порта, через который будет установлено соединение с tftp-сервером – 69;
-    TFTP_OPTIONS – параметры запуска tftp-сервера, где параметр --secure – это функция безопасности, которая означает изменение каталога TFTP на значение, заданное в переменной TFTP_DIRECTORY при автоматическом подключении к tftp-серверу. Также в данной переменной вы можете указать параметр --create, который позволяет производить запись в директорию tftp-сервера. Если параметр --create отсутствует, вы будете иметь доступ к директории только на чтение.
 
-Например, на нашем тестовом сервере мы изменим директорию, к которой будет производиться подключение, на /tftp/. А также добавим параметр --create в строку TFTP_OPTIONS.
-
-![Photo config](https://ruvds.com/wp-content/uploads/2023/12/1-2.png)
 
 config 
+
 ```bash
-TFTP_USERNAME="tftp"
-TFTP_DIRECTORY="/tftp"
-TFTP_ADDRESS=":69"
-TFTP_OPTIONS="--secure --create"
+# default: off
+# description: The tftp server serves files using the trivial file transfer \
+#       protocol.  The tftp protocol is often used to boot diskless \
+#       workstations, download configuration files to network-aware printers, \
+#       and to start the installation process for some operating systems.
+service tftp
+{
+        socket_type             = dgram
+        protocol                = udp
+        wait                    = yes
+        user                    = root
+        server                  = /usr/sbin/in.tftpd
+        server_args             = -v -s /var/lib/tftpboot
+        disable                 = no
+        per_source              = 11
+        cps                     = 100 2
+        flags                   = IPv4
+        port                    = 69
+}
 ```
 ## Создание директории, настройка прав для папки
 Создание директории
