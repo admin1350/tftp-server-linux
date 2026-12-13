@@ -32,13 +32,14 @@ service tftp
         wait                    = yes
         user                    = root
         server                  = /usr/sbin/in.tftpd
-        server_args             = -v -s /tftp
+        server_args             = -v -s -c /var/lib/tftpboot
         disable                 = no
         per_source              = 11
         cps                     = 100 2
         flags                   = IPv4
         port                    = 69
 }
+
 ```
 ## Создание директории, настройка прав для папки
 Создание директории
