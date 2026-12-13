@@ -64,5 +64,8 @@ dnf install tftp
 #Проверка
 
 tftp 127.0.0.1 -c get test.txt
+cat test.txt
+#Если вы видите такую картину, значит все сделано верно и сервер отработал
+<img width="406" height="70" alt="изображение" src="https://github.com/user-attachments/assets/ffeb73f4-6c13-4210-8925-79d467a2d204" />
 
 ```
