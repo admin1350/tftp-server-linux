@@ -27,6 +27,13 @@ sudo nano tftpd-hpa
 
 ![Photo config](https://ruvds.com/wp-content/uploads/2023/12/1-2.png)
 
+config 
+```bash
+TFTP_USERNAME="tftp"
+TFTP_DIRECTORY="/tftp"
+TFTP_ADDRESS=":69"
+TFTP_OPTIONS="--secure --create"
+```
 ## Создание директории, настройка прав для папки
 Создание директории
 ```bash
