@@ -32,7 +32,11 @@ sudo nano tftpd-hpa
 ```bash
 mkdir /tftp
 ```
-Настройка прав
+Настройка прав 
+для Debian/Ubuntu
 ```bash
 chown tftp:tftp /tftp
 ```
+Для red hat 
+```bash
+chown in.tftpd:in.tftpd /tftp
