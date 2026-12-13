@@ -32,7 +32,7 @@ service tftp
         wait                    = yes
         user                    = root
         server                  = /usr/sbin/in.tftpd
-        server_args             = -v -s -c /var/lib/tftpboot
+        server_args             = -v -s -c /tftp
         disable                 = no
         per_source              = 11
         cps                     = 100 2
