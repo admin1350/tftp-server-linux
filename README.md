@@ -47,3 +47,22 @@ chown tftp:tftp /tftp
 Для red hat 
 ```bash
 chown in.tftpd:in.tftpd /tftp
+```
+
+# 3. Запуск и проверка
+Запуск
+```bash
+systemctl enable --now tftp
+```
+
+проверка желательно провести на другом сервере
+
+```bash
+#Установка клиента
+dnf install tftp
+#Проверка
+
+tftp 10.5.10.10
+get test
+
+```
