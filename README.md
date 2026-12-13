@@ -46,6 +46,12 @@ service tftp
 ```bash
 mkdir /tftp
 ```
+Настрока прав 
+```bash
+mkdir -p /tftp
+chmod -R 777 /tftp
+chown -R nobody:nogroup /tftp
+```
 Создание файла для теста 
 ```bash
 echo "Server is worked" > /tftp/test.txt
